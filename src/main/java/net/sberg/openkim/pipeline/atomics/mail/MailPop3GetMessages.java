@@ -2,12 +2,11 @@ package net.sberg.openkim.pipeline.atomics.mail;
 
 import jakarta.mail.*;
 import jakarta.mail.internet.MimeMessage;
+import lombok.extern.slf4j.Slf4j;
 import net.sberg.openkim.pipeline.AtomicInputException;
 import net.sberg.openkim.pipeline.PipelineOp;
 import org.eclipse.angus.mail.pop3.POP3Folder;
 import org.eclipse.angus.mail.pop3.POP3Store;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,9 +39,8 @@ import java.util.Map;
  *          value: MimeMessages [{@code List<jakarta.mail.internet.MimeMessage>}]
  */
 
+@Slf4j
 public class MailPop3GetMessages extends MailKeys implements PipelineOp {
-
-    Logger logger = LoggerFactory.getLogger(MailPop3GetMessages.class);
 
     @SuppressWarnings({"unchecked", "rawtypes"})
     @Override
@@ -94,17 +92,17 @@ public class MailPop3GetMessages extends MailKeys implements PipelineOp {
 
             Message[] messages = folder.getMessages();
 
-            logger.info("Mail {} read folder: {} by {} - {} messages found",protocol,
+            log.info("Mail {} read folder: {} by {} - {} messages found",protocol,
                     input.get(MAIL_GETMESSAGES_FOLDER), user, messages.length);
             if (!pop3Uids.isEmpty()){
-                logger.debug("Messages getting by Pop3UID filter: {}", pop3Uids);
+                log.debug("Messages getting by Pop3UID filter: {}", pop3Uids);
             }
 
             for(Message message : messages) {
                 try {
                     if (pop3Uids.isEmpty() || pop3Uids.contains(folder.getUID(message))){
                         mimeMessages.add(new MimeMessage((MimeMessage)message));
-                        logger.debug("Message download and added to list. POP3UID: {}", folder.getUID(message));
+                        log.debug("Message download and added to list. POP3UID: {}", folder.getUID(message));
 
                         if (!flags.isEmpty()){
                             for(Flags.Flag flag : flags) {
@@ -113,7 +111,7 @@ public class MailPop3GetMessages extends MailKeys implements PipelineOp {
                         }
                     }
                 } catch (MessagingException e) {
-                    logger.error("Error on processing message", e);
+                    log.error("Error on processing message", e);
                 }
             }
         } finally {
@@ -124,7 +122,7 @@ public class MailPop3GetMessages extends MailKeys implements PipelineOp {
                     store.close();
                 }
             } catch (MessagingException e) {
-                logger.error("Error closing folder or store", e);
+                log.error("Error closing folder or store", e);
             }
         }
 

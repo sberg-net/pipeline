@@ -20,6 +20,7 @@ public class MailKeys {
     public static final String MAIL_GETMESSAGES_EXPUNGE = "mail.getmessages.expunge";
     public static final String MAIL_GETMESSAGES_FLAGS = "mail.getmessages.flags";
     public static final String MAIL_GETMESSAGES_POP3IDS = "mail.getmessages.pop3ids";
+    public static final String MAIL_GETMESSAGES_IMAPIDS = "mail.getmessages.imapids";
     public static final String MAIL_SESSION = "mail.session";
     public static final String MAIL_SESSION_PROPS = "mail.session.props";
 
