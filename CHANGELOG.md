@@ -13,6 +13,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+## [1.9.0]
+
+### Added
+* Atomic to get Imap messages [MailImapGetMessages]
+
 ## [1.8.0]
 
 ### Changed
