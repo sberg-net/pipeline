@@ -13,6 +13,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+## [1.10.0]
+
+### Added
+* Atomic to get MessageInfos for POP3 and IMAP
+
+### Changed
+* Atomic MailPop3FetchMessageInfo is now Deprecated
+
+
+### Added
+* Atomic to get Imap messages [MailImapGetMessages]
+
 ## [1.9.0]
 
 ### Added

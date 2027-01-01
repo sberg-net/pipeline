@@ -6,7 +6,7 @@
 
     <groupId>net.sberg</groupId>
     <artifactId>pipeline</artifactId>
-    <version>1.9.0</version>
+    <version>1.10.0</version>
 
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
@@ -27,7 +27,7 @@
         <dependency>
             <groupId>org.jsoup</groupId>
             <artifactId>jsoup</artifactId>
-            <version>1.21.2</version>
+            <version>1.24.1</version>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
