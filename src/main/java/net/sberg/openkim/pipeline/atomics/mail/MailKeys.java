@@ -59,6 +59,9 @@ public class MailKeys {
     // Fetch message header from the POP3 folder
     public static final String MAIL_POP3FETCHMSGINFO = "mail.pop3fetchmsginfo";
 
+    // Fetch message header from a POP3 or IMAP folder
+    public static final String MAIL_FETCHMSGINFO = "mail.fetchmsginfo";
+
     // Delete pop3 message by pop3 uid
     public static final String MAIL_POP3DELETEMESSAGES = "mail.pop3deletemessages";
     public static final String MAIL_POP3DELETEMESSAGES_DELCOUNT = "mail.pop3deletemessages.delcount";

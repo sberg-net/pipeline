@@ -24,8 +24,9 @@ import java.util.Map;
  *          value: Password [{@code String}] <br>
  * @Output  key: {@code MAIL_POP3FETCHMSGINFO}<br>
  *          value: MessageHeadInfoList [{@code List<MessageHeadInfo>}]
+ * @deprecated Use {@link MailFetchMessageInfo} instead.
  */
-
+@Deprecated
 public class MailPop3FetchMessageInfo extends MailKeys implements PipelineOp {
 
     Logger logger = LoggerFactory.getLogger(MailPop3FetchMessageInfo.class);
